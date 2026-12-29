@@ -226,6 +226,66 @@
       border-color: var(--glass-border);
       box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
+
+    /* Liquid Glass Modal & Inputs */
+    .modal-backdrop {
+      background: rgba(7, 11, 20, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    html:not(.dark) .modal-backdrop {
+      background: rgba(15, 23, 42, 0.28);
+    }
+
+    .modal-backdrop.modal-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .modal-panel {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    .modal-hidden .modal-panel {
+      transform: scale(0.94) translateY(12px);
+      opacity: 0;
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    html:not(.dark) .glass-input {
+      background: rgba(255, 255, 255, 0.58);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
+    .glass-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .glass-input:focus {
+      outline: none;
+      border-color: #6366f1;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+    }
+
+    html:not(.dark) .glass-input:focus {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Improve native date picker icon contrast in dark mode */
+    html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) opacity(0.75);
+      cursor: pointer;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-indigo-500/30">
@@ -256,22 +316,36 @@
       </div>
 
       <!-- Light / Dark Glass Toggle -->
-      <button
-        id="themeToggle"
-        type="button"
-        aria-label="Toggle Light/Dark Mode"
-        class="glass-card glass-card-interactive p-3 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer"
-        style="color: var(--text-primary);"
-      >
-        <!-- Sun Icon (shown in dark mode) -->
-        <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
-        </svg>
-        <!-- Moon Icon (shown in light mode) -->
-        <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
-        </svg>
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="openAddModalBtn"
+          type="button"
+          class="glass-card glass-card-interactive px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl inline-flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer"
+          style="color: var(--text-primary);"
+        >
+          <svg class="w-4 h-4 text-cyan-500 dark:text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Add Exam</span>
+        </button>
+
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle Light/Dark Mode"
+          class="glass-card glass-card-interactive p-3 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer"
+          style="color: var(--text-primary);"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- Hero Spotlight Card: Live Countdown -->
@@ -336,7 +410,7 @@
         </div>
         <div class="text-right">
           <span id="progressCount" class="text-lg font-bold tabular" style="color: var(--text-primary);">0</span>
-          <span class="text-sm tabular" style="color: var(--text-muted);"> / 9</span>
+          <span id="progressTotal" class="text-sm tabular" style="color: var(--text-muted);"> / 9</span>
         </div>
       </div>
       <div class="w-full h-2.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
@@ -382,6 +456,122 @@
         All times are shown in Bangladesh Standard Time (BST / UTC+6)
       </p>
     </footer>
+  </div>
+
+  <!-- Add Exam Liquid Glass Modal Popup -->
+  <div
+    id="addExamModal"
+    class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-panel glass-card-hero rounded-3xl w-full max-w-md p-6 sm:p-7 relative overflow-hidden">
+      <!-- Top specular sheen -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"></div>
+
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <h3 id="modalTitle" class="text-xl font-bold font-bangla" style="color: var(--text-primary);">
+            Add Custom Exam
+          </h3>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+            Automatically sorted by date & saved locally
+          </p>
+        </div>
+        <button
+          id="closeAddModalBtn"
+          type="button"
+          aria-label="Close modal"
+          class="glass-card glass-card-interactive p-2 rounded-xl cursor-pointer"
+          style="color: var(--text-secondary);"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="addExamForm" class="flex flex-col gap-4">
+        <div>
+          <label for="inputSubject" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+            Subject Name <span class="text-rose-400">*</span>
+          </label>
+          <input
+            id="inputSubject"
+            type="text"
+            required
+            placeholder="e.g., মডেল টেস্ট - ১ / Model Test"
+            class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bangla"
+          />
+        </div>
+
+        <div>
+          <label for="inputDate" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+            Exam Date <span class="text-rose-400">*</span>
+          </label>
+          <input
+            id="inputDate"
+            type="date"
+            required
+            class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm tabular"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="inputMarks" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+              Marks
+            </label>
+            <input
+              id="inputMarks"
+              type="text"
+              value="MCQ 100 Marks"
+              class="glass-input w-full rounded-xl px-3 py-2 text-xs"
+            />
+          </div>
+          <div>
+            <label for="inputDuration" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+              Duration
+            </label>
+            <input
+              id="inputDuration"
+              type="text"
+              value="01 Hr."
+              class="glass-input w-full rounded-xl px-3 py-2 text-xs"
+            />
+          </div>
+          <div>
+            <label for="inputMedium" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+              Medium
+            </label>
+            <input
+              id="inputMedium"
+              type="text"
+              value="অনলাইন"
+              class="glass-input w-full rounded-xl px-3 py-2 text-xs font-bangla"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            id="cancelAddModalBtn"
+            type="button"
+            class="glass-card glass-card-interactive px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium cursor-pointer"
+            style="color: var(--text-secondary);"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-indigo-500/25 cursor-pointer"
+          >
+            Add to Routine
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -488,12 +678,29 @@
       const LIVE_WINDOW_MS = 32 * 60 * 60 * 1000; // 32 hours in milliseconds
       const STORAGE_KEY_DONE = 'bcs52_manual_done';
       const STORAGE_KEY_THEME = 'bcs52_theme';
+      const STORAGE_KEY_CUSTOM = 'bcs52_custom_exams';
+
+      const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      const BN_DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+      const EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
       let currentFilter = 'all';
       let manualDoneMap = loadManualDone();
+      let customExams = loadCustomExams();
 
       // DOM Elements
       const themeToggle = document.getElementById('themeToggle');
+      const openAddModalBtn = document.getElementById('openAddModalBtn');
+      const addExamModal = document.getElementById('addExamModal');
+      const closeAddModalBtn = document.getElementById('closeAddModalBtn');
+      const cancelAddModalBtn = document.getElementById('cancelAddModalBtn');
+      const addExamForm = document.getElementById('addExamForm');
+      const inputSubject = document.getElementById('inputSubject');
+      const inputDate = document.getElementById('inputDate');
+      const inputMarks = document.getElementById('inputMarks');
+      const inputDuration = document.getElementById('inputDuration');
+      const inputMedium = document.getElementById('inputMedium');
       const heroBadge = document.getElementById('heroBadge');
       const heroDateText = document.getElementById('heroDateText');
       const heroSubLabel = document.getElementById('heroSubLabel');
@@ -506,6 +713,7 @@
       const cdMinutes = document.getElementById('cdMinutes');
       const cdSeconds = document.getElementById('cdSeconds');
       const progressCount = document.getElementById('progressCount');
+      const progressTotal = document.getElementById('progressTotal');
       const progressBar = document.getElementById('progressBar');
       const routineList = document.getElementById('routineList');
       const filterButtons = document.querySelectorAll('.filter-pill');
@@ -529,6 +737,108 @@
           // Ignore storage quota errors
         }
       }
+
+      function loadCustomExams() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_CUSTOM);
+          const parsed = saved ? JSON.parse(saved) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCustomExams() {
+        try {
+          localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customExams));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      // Combine default + custom exams sorted chronologically
+      function getAllExams() {
+        return [...EXAM_DATA, ...customExams].sort(
+          (a, b) => new Date(a.dateISO).getTime() - new Date(b.dateISO).getTime()
+        );
+      }
+
+      function toBanglaDigits(str) {
+        return String(str).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+      }
+
+      function formatDatesFromInput(dateStr) {
+        // dateStr format: YYYY-MM-DD
+        const dateISO = `${dateStr}T00:00:00+06:00`;
+        const d = new Date(dateISO);
+        const [yyyy, mm, dd] = dateStr.split('-');
+        const yy = yyyy.slice(-2);
+        const dayIdx = d.getDay();
+        const bnDate = `${toBanglaDigits(dd)}-${toBanglaDigits(mm)}-${toBanglaDigits(yy)} (${BN_DAYS[dayIdx]})`;
+        const enDate = `${dd} ${EN_MONTHS[Number(mm) - 1]} ${yyyy} • ${EN_DAYS[dayIdx]}`;
+        return { dateISO, bnDate, enDate };
+      }
+
+      // ============================================================
+      // Modal Open / Close Logic
+      // ============================================================
+      function openAddModal() {
+        addExamModal.classList.remove('modal-hidden');
+        setTimeout(() => inputSubject.focus(), 60);
+      }
+
+      function closeAddModal() {
+        addExamModal.classList.add('modal-hidden');
+      }
+
+      openAddModalBtn.addEventListener('click', openAddModal);
+      closeAddModalBtn.addEventListener('click', closeAddModal);
+      cancelAddModalBtn.addEventListener('click', closeAddModal);
+
+      addExamModal.addEventListener('click', (e) => {
+        if (e.target === addExamModal) {
+          closeAddModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !addExamModal.classList.contains('modal-hidden')) {
+          closeAddModal();
+        }
+      });
+
+      addExamForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const subject = inputSubject.value.trim();
+        const dateStr = inputDate.value;
+        if (!subject || !dateStr) return;
+
+        const { dateISO, bnDate, enDate } = formatDatesFromInput(dateStr);
+        const newExam = {
+          id: `custom-${Date.now()}`,
+          isCustom: true,
+          dateISO,
+          bnDate,
+          enDate,
+          subject,
+          medium: inputMedium.value.trim() || 'অনলাইন',
+          marks: inputMarks.value.trim() || 'MCQ 100 Marks',
+          duration: inputDuration.value.trim() || '01 Hr.'
+        };
+
+        customExams.push(newExam);
+        saveCustomExams();
+
+        // Reset form back to clean defaults
+        inputSubject.value = '';
+        inputDate.value = '';
+        inputMarks.value = 'MCQ 100 Marks';
+        inputDuration.value = '01 Hr.';
+        inputMedium.value = 'অনলাইন';
+
+        closeAddModal();
+        tick();
+      });
 
       // ============================================================
       // Theme Initialization & Toggle
@@ -595,12 +905,12 @@
       // ============================================================
       // Render Hero Spotlight Card
       // ============================================================
-      function updateHero(nowMs) {
+      function updateHero(nowMs, allExams) {
         // Find currently live exam first, otherwise first upcoming exam
         let spotlight = null;
         let spotlightStatus = null;
 
-        for (const exam of EXAM_DATA) {
+        for (const exam of allExams) {
           const st = getExamStatus(exam, nowMs);
           if (st.state === 'live') {
             spotlight = exam;
@@ -619,7 +929,7 @@
           heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> All Completed`;
           heroSubLabel.textContent = 'Routine Finished';
           heroSubject.textContent = '৫২তম বিসিএস প্রিলি';
-          heroDateText.textContent = '৯টি পরীক্ষা সম্পন্ন';
+          heroDateText.textContent = `${toBanglaDigits(allExams.length)}টি পরীক্ষা সম্পন্ন`;
           heroMeta.innerHTML = '';
           countdownGrid.classList.add('hidden');
           allCompletedBanner.classList.remove('hidden');
@@ -657,24 +967,26 @@
       // ============================================================
       // Render Progress Bar
       // ============================================================
-      function updateProgress(nowMs) {
+      function updateProgress(nowMs, allExams) {
         let completedCount = 0;
-        for (const exam of EXAM_DATA) {
+        for (const exam of allExams) {
           const st = getExamStatus(exam, nowMs);
           if (st.state === 'completed' || manualDoneMap[exam.id]) {
             completedCount++;
           }
         }
-        const pct = (completedCount / EXAM_DATA.length) * 100;
+        const total = allExams.length || 1;
+        const pct = (completedCount / total) * 100;
         progressCount.textContent = String(completedCount);
+        progressTotal.textContent = ` / ${allExams.length}`;
         progressBar.style.width = `${pct}%`;
       }
 
       // ============================================================
       // Render Routine List Cards
       // ============================================================
-      function renderRoutineList(nowMs) {
-        const items = EXAM_DATA.map((exam) => {
+      function renderRoutineList(nowMs, allExams) {
+        const items = allExams.map((exam) => {
           const status = getExamStatus(exam, nowMs);
           const isManuallyDone = Boolean(manualDoneMap[exam.id]);
           const isDone = status.state === 'completed' || isManuallyDone;
@@ -737,6 +1049,7 @@
                   <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-xs font-medium font-bangla" style="color: var(--text-secondary);">${exam.bnDate}</span>
                     ${badgeHTML}
+                    ${exam.isCustom ? `<span class="rounded-full px-2 py-0.5 text-[10px] font-medium bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-400/25">Custom</span>` : ''}
                   </div>
                   <h4 class="text-base sm:text-lg font-semibold font-bangla ${isDone ? 'line-through decoration-1' : ''}" style="color: var(--text-primary);">
                     ${exam.subject}
@@ -751,13 +1064,28 @@
                 </div>
               </div>
 
-              <div class="sm:text-right pl-8 sm:pl-0 shrink-0">
-                <div class="text-xs font-medium tabular ${status.state === 'live' ? 'text-emerald-500 dark:text-emerald-300' : ''}" style="${status.state !== 'live' ? 'color: var(--text-secondary);' : ''}">
-                  ${countdownText}
+              <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 pl-8 sm:pl-0 shrink-0">
+                <div class="sm:text-right">
+                  <div class="text-xs font-medium tabular ${status.state === 'live' ? 'text-emerald-500 dark:text-emerald-300' : ''}" style="${status.state !== 'live' ? 'color: var(--text-secondary);' : ''}">
+                    ${countdownText}
+                  </div>
+                  <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">
+                    ${exam.enDate}
+                  </div>
                 </div>
-                <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">
-                  ${exam.enDate}
-                </div>
+                ${exam.isCustom ? `
+                  <button
+                    type="button"
+                    data-delete-id="${exam.id}"
+                    aria-label="Delete ${exam.subject}"
+                    title="Remove custom exam"
+                    class="delete-exam-btn p-1.5 rounded-lg text-rose-500/80 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                    </svg>
+                  </button>
+                ` : ''}
               </div>
             </article>
           `;
@@ -779,6 +1107,19 @@
             tick();
           }
         }
+      });
+
+      // Event Delegation for deleting custom exams
+      routineList.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('.delete-exam-btn');
+        if (!delBtn) return;
+        const examId = delBtn.getAttribute('data-delete-id');
+        if (!examId) return;
+        customExams = customExams.filter((item) => item.id !== examId);
+        delete manualDoneMap[examId];
+        saveCustomExams();
+        saveManualDone();
+        tick();
       });
 
       // Filter Pill Click Handlers
@@ -803,9 +1144,10 @@
       // ============================================================
       function tick() {
         const nowMs = Date.now();
-        updateHero(nowMs);
-        updateProgress(nowMs);
-        renderRoutineList(nowMs);
+        const allExams = getAllExams();
+        updateHero(nowMs, allExams);
+        updateProgress(nowMs, allExams);
+        renderRoutineList(nowMs, allExams);
       }
 
       // Initialize
