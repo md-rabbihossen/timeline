@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>৫২তম বিসিএস প্রিলি — এক্সাম রুটিন ট্র্যাকার</title>
+
+  <!-- Google Fonts: Hind Siliguri (Bangla) + Inter (Numbers & English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'system-ui', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       Liquid Glass Design Tokens & Ambient Mesh Background
+       ============================================================ */
+    :root {
+      --bg-base: #f0f4f8;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --glass-bg: rgba(255, 255, 255, 0.45);
+      --glass-bg-hover: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-border-subtle: rgba(255, 255, 255, 0.45);
+      --glass-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-shadow-sm: 0 8px 32px -8px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --pill-active-bg: rgba(255, 255, 255, 0.88);
+      --pill-active-text: #0f172a;
+      --orb-opacity: 0.55;
+    }
+
+    html.dark {
+      --bg-base: #070b14;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --glass-bg: rgba(255, 255, 255, 0.055);
+      --glass-bg-hover: rgba(255, 255, 255, 0.09);
+      --glass-bg-strong: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-border-subtle: rgba(255, 255, 255, 0.1);
+      --glass-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      --glass-shadow-sm: 0 10px 30px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --pill-active-bg: rgba(255, 255, 255, 0.16);
+      --pill-active-text: #ffffff;
+      --orb-opacity: 0.42;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    /* Animated Ambient Mesh Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: var(--orb-opacity);
+      transition: opacity 0.45s ease;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 55vw;
+      height: 55vw;
+      max-width: 720px;
+      max-height: 720px;
+      background: radial-gradient(circle, #4f46e5 0%, #312e81 65%, transparent 100%);
+      top: -15%;
+      left: -10%;
+      animation: float1 22s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 50vw;
+      height: 50vw;
+      max-width: 650px;
+      max-height: 650px;
+      background: radial-gradient(circle, #7c3aed 0%, #5b21b6 65%, transparent 100%);
+      top: 18%;
+      right: -12%;
+      animation: float2 26s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 600px;
+      max-height: 600px;
+      background: radial-gradient(circle, #06b6d4 0%, #0e7490 65%, transparent 100%);
+      bottom: -18%;
+      left: 20%;
+      animation: float3 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes float1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(8%, 10%) scale(1.08); }
+    }
+    @keyframes float2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-10%, 12%) scale(1.06); }
+    }
+    @keyframes float3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(12%, -8%) scale(1.1); }
+    }
+
+    /* Core Liquid Glass Surface */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--glass-shadow-sm);
+      transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card-hero {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .glass-card-interactive:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border);
+      transform: translateY(-2px);
+    }
+
+    /* Tabular numbers prevent countdown jitter */
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    /* Subtle pulse for LIVE NOW dot */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    .live-dot {
+      animation: livePulse 1.8s ease-in-out infinite;
+    }
+
+    /* Custom subtle checkbox */
+    .glass-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 0.45rem;
+      border: 1.5px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .glass-check::before {
+      content: "";
+      width: 0.65rem;
+      height: 0.65rem;
+      transform: scale(0);
+      transition: 0.15s transform ease-in-out;
+      background-color: #ffffff;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    .glass-check:checked {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #34d399;
+    }
+    .glass-check:checked::before {
+      transform: scale(1);
+    }
+
+    /* Light-mode adjustment for check border */
+    html:not(.dark) .glass-check {
+      border-color: rgba(15, 23, 42, 0.25);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .filter-pill-active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--glass-border);
+      box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/30">
+
+  <!-- Animated Ambient Mesh Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-6 sm:gap-8">
+
+    <!-- Top Header -->
+    <header class="flex items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium glass-card mb-2.5" style="color: var(--text-secondary);">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span class="font-bangla">উত্তরণ • ক্যারিয়ার এন্ড স্কিলস একাডেমি</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight font-bangla" style="color: var(--text-primary);">
+          ৫২তম বিসিএস প্রিলি
+        </h1>
+        <p class="text-sm sm:text-base font-bangla mt-0.5" style="color: var(--text-secondary);">
+          সাবজেক্ট ফাইনাল এক্সাম রুটিন (অনলাইন)
+        </p>
+      </div>
+
+      <!-- Light / Dark Glass Toggle -->
+      <button
+        id="themeToggle"
+        type="button"
+        aria-label="Toggle Light/Dark Mode"
+        class="glass-card glass-card-interactive p-3 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer"
+        style="color: var(--text-primary);"
+      >
+        <!-- Sun Icon (shown in dark mode) -->
+        <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+        </svg>
+        <!-- Moon Icon (shown in light mode) -->
+        <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hero Spotlight Card: Live Countdown -->
+    <section id="heroCard" class="glass-card-hero rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+      <!-- Subtle top specular sheen -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div id="heroBadge" class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide uppercase">
+          <!-- Populated dynamically -->
+        </div>
+        <div id="heroDateText" class="text-xs sm:text-sm font-medium font-bangla" style="color: var(--text-secondary);">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <p class="text-xs uppercase tracking-widest font-medium mb-1" style="color: var(--text-muted);" id="heroSubLabel">
+          Next Subject Final Exam
+        </p>
+        <h2 id="heroSubject" class="text-2xl sm:text-4xl font-bold font-bangla tracking-tight" style="color: var(--text-primary);">
+          —
+        </h2>
+        <div id="heroMeta" class="flex flex-wrap items-center gap-2 mt-3 text-xs sm:text-sm" style="color: var(--text-secondary);">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Countdown Grid -->
+      <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4">
+        <div class="glass-card rounded-2xl p-3 sm:p-4 text-center">
+          <div id="cdDays" class="text-2xl sm:text-4xl font-bold tabular tracking-tight">00</div>
+          <div class="text-[11px] sm:text-xs font-medium mt-1" style="color: var(--text-muted);">Days</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3 sm:p-4 text-center">
+          <div id="cdHours" class="text-2xl sm:text-4xl font-bold tabular tracking-tight">00</div>
+          <div class="text-[11px] sm:text-xs font-medium mt-1" style="color: var(--text-muted);">Hours</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3 sm:p-4 text-center">
+          <div id="cdMinutes" class="text-2xl sm:text-4xl font-bold tabular tracking-tight">00</div>
+          <div class="text-[11px] sm:text-xs font-medium mt-1" style="color: var(--text-muted);">Minutes</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3 sm:p-4 text-center">
+          <div id="cdSeconds" class="text-2xl sm:text-4xl font-bold tabular tracking-tight text-cyan-500 dark:text-cyan-300">00</div>
+          <div class="text-[11px] sm:text-xs font-medium mt-1" style="color: var(--text-muted);">Seconds</div>
+        </div>
+      </div>
+
+      <!-- Completed State Message (hidden unless all exams done) -->
+      <div id="allCompletedBanner" class="hidden glass-card rounded-2xl p-5 text-center">
+        <p class="text-lg font-semibold font-bangla">অভিনন্দন! সকল সাবজেক্ট ফাইনাল পরীক্ষা সম্পন্ন হয়েছে।</p>
+        <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">All 9 exams in the 52nd BCS Preli routine have concluded.</p>
+      </div>
+    </section>
+
+    <!-- Progress Tracker -->
+    <section class="glass-card rounded-3xl p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-4 mb-3">
+        <div>
+          <h3 class="text-sm font-semibold font-bangla" style="color: var(--text-primary);">এক্সাম প্রগ্রেস</h3>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Auto-tracked by schedule & manual checkmarks</p>
+        </div>
+        <div class="text-right">
+          <span id="progressCount" class="text-lg font-bold tabular" style="color: var(--text-primary);">0</span>
+          <span class="text-sm tabular" style="color: var(--text-muted);"> / 9</span>
+        </div>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
+        <div
+          id="progressBar"
+          class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 transition-all duration-500 ease-out"
+          style="width: 0%;"
+        ></div>
+      </div>
+    </section>
+
+    <!-- Filter Pills & List Header -->
+    <section class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-base sm:text-lg font-semibold font-bangla" style="color: var(--text-primary);">
+          সম্পূর্ণ রুটিন
+        </h3>
+        <div class="glass-card p-1 rounded-full inline-flex items-center gap-1" role="tablist" aria-label="Filter exams">
+          <button type="button" data-filter="all" class="filter-pill filter-pill-active px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border border-transparent cursor-pointer">
+            All
+          </button>
+          <button type="button" data-filter="upcoming" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border border-transparent cursor-pointer" style="color: var(--text-secondary);">
+            Upcoming
+          </button>
+          <button type="button" data-filter="completed" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border border-transparent cursor-pointer" style="color: var(--text-secondary);">
+            Completed
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Routine Cards Container -->
+      <div id="routineList" class="grid grid-cols-1 gap-3.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="glass-card rounded-2xl px-5 py-4 text-center mt-2">
+      <p class="text-xs sm:text-sm font-bangla font-medium" style="color: var(--text-secondary);">
+        অনলাইন লাইভ এক্সামের সময়: রাত ১২:০০ টা থেকে পরবর্তী ৩২ ঘণ্টা পর্যন্ত
+      </p>
+      <p class="text-[11px] mt-1" style="color: var(--text-muted);">
+        All times are shown in Bangladesh Standard Time (BST / UTC+6)
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // Exam Routine Data (BST = UTC+6)
+      // Live window starts at 00:00:00 on exam date & lasts 32 hours
+      // ============================================================
+      const EXAM_DATA = [
+        {
+          id: 'exam-1',
+          dateISO: '2027-01-03T00:00:00+06:00',
+          bnDate: '০৩-০১-২৭ (রবিবার)',
+          enDate: '03 Jan 2027 • Sunday',
+          subject: 'ইংরেজি ভাষা ও সাহিত্য',
+          medium: 'অনলাইন',
+          marks: 'MCQ 200 Marks',
+          duration: '02 Hr.'
+        },
+        {
+          id: 'exam-2',
+          dateISO: '2027-01-08T00:00:00+06:00',
+          bnDate: '০৮-০১-২৭ (শুক্রবার)',
+          enDate: '08 Jan 2027 • Friday',
+          subject: 'গাণিতিক যুক্তি',
+          medium: 'অনলাইন',
+          marks: 'MCQ 100 Marks',
+          duration: '01 Hr. 30 min.'
+        },
+        {
+          id: 'exam-3',
+          dateISO: '2027-01-15T00:00:00+06:00',
+          bnDate: '১৫-০১-২৭ (শুক্রবার)',
+          enDate: '15 Jan 2027 • Friday',
+          subject: 'বাংলা ভাষা ও সাহিত্য',
+          medium: 'অনলাইন',
+          marks: 'MCQ 200 Marks',
+          duration: '02 Hr.'
+        },
+        {
+          id: 'exam-4',
+          dateISO: '2027-01-22T00:00:00+06:00',
+          bnDate: '২২-০১-২৭ (শুক্রবার)',
+          enDate: '22 Jan 2027 • Friday',
+          subject: 'সাধারণ বিজ্ঞান',
+          medium: 'অনলাইন',
+          marks: 'MCQ 100 Marks',
+          duration: '01 Hr.'
+        },
+        {
+          id: 'exam-5',
+          dateISO: '2027-01-29T00:00:00+06:00',
+          bnDate: '২৯-০১-২৭ (শুক্রবার)',
+          enDate: '29 Jan 2027 • Friday',
+          subject: 'বাংলাদেশ বিষয়াবলি',
+          medium: 'অনলাইন',
+          marks: 'MCQ 200 Marks',
+          duration: '02 Hr.'
+        },
+        {
+          id: 'exam-6',
+          dateISO: '2027-02-05T00:00:00+06:00',
+          bnDate: '০৫-০২-২৭ (শুক্রবার)',
+          enDate: '05 Feb 2027 • Friday',
+          subject: 'কম্পিউটার ও তথ্যপ্রযুক্তি',
+          medium: 'অনলাইন',
+          marks: 'MCQ 100 Marks',
+          duration: '01 Hr.'
+        },
+        {
+          id: 'exam-7',
+          dateISO: '2027-02-12T00:00:00+06:00',
+          bnDate: '১২-০২-২৭ (শুক্রবার)',
+          enDate: '12 Feb 2027 • Friday',
+          subject: 'আন্তর্জাতিক বিষয়াবলি',
+          medium: 'অনলাইন',
+          marks: 'MCQ 200 Marks',
+          duration: '02 Hr.'
+        },
+        {
+          id: 'exam-8',
+          dateISO: '2027-02-19T00:00:00+06:00',
+          bnDate: '১৯-০২-২৭ (শুক্রবার)',
+          enDate: '19 Feb 2027 • Friday',
+          subject: 'মানসিক দক্ষতা',
+          medium: 'অনলাইন',
+          marks: 'MCQ 100 Marks',
+          duration: '01 Hr. 15 min.'
+        },
+        {
+          id: 'exam-9',
+          dateISO: '2027-02-26T00:00:00+06:00',
+          bnDate: '২৬-০২-২৭ (শুক্রবার)',
+          enDate: '26 Feb 2027 • Friday',
+          subject: 'নৈতিকতা ও ভূগোল',
+          medium: 'অনলাইন',
+          marks: 'MCQ 200 Marks',
+          duration: '02 Hr.'
+        }
+      ];
+
+      const LIVE_WINDOW_MS = 32 * 60 * 60 * 1000; // 32 hours in milliseconds
+      const STORAGE_KEY_DONE = 'bcs52_manual_done';
+      const STORAGE_KEY_THEME = 'bcs52_theme';
+
+      let currentFilter = 'all';
+      let manualDoneMap = loadManualDone();
+
+      // DOM Elements
+      const themeToggle = document.getElementById('themeToggle');
+      const heroBadge = document.getElementById('heroBadge');
+      const heroDateText = document.getElementById('heroDateText');
+      const heroSubLabel = document.getElementById('heroSubLabel');
+      const heroSubject = document.getElementById('heroSubject');
+      const heroMeta = document.getElementById('heroMeta');
+      const countdownGrid = document.getElementById('countdownGrid');
+      const allCompletedBanner = document.getElementById('allCompletedBanner');
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const progressCount = document.getElementById('progressCount');
+      const progressBar = document.getElementById('progressBar');
+      const routineList = document.getElementById('routineList');
+      const filterButtons = document.querySelectorAll('.filter-pill');
+
+      // ============================================================
+      // LocalStorage Helpers
+      // ============================================================
+      function loadManualDone() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_DONE);
+          return saved ? JSON.parse(saved) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveManualDone() {
+        try {
+          localStorage.setItem(STORAGE_KEY_DONE, JSON.stringify(manualDoneMap));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      // ============================================================
+      // Theme Initialization & Toggle
+      // ============================================================
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_THEME);
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+        } catch (e) {
+          // Ignore
+        }
+      });
+
+      // ============================================================
+      // Time & Status Calculations
+      // ============================================================
+      function getExamStatus(exam, nowMs) {
+        const startMs = new Date(exam.dateISO).getTime();
+        const endMs = startMs + LIVE_WINDOW_MS;
+
+        if (nowMs >= endMs) {
+          return { state: 'completed', startMs, endMs, diffMs: 0 };
+        }
+        if (nowMs >= startMs && nowMs < endMs) {
+          return { state: 'live', startMs, endMs, diffMs: endMs - nowMs };
+        }
+        return { state: 'upcoming', startMs, endMs, diffMs: startMs - nowMs };
+      }
+
+      function pad2(num) {
+        return String(Math.floor(Math.max(0, num))).padStart(2, '0');
+      }
+
+      function breakdownTime(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+        return { days, hours, minutes, seconds };
+      }
+
+      function formatMiniCountdown(ms) {
+        const { days, hours, minutes, seconds } = breakdownTime(ms);
+        if (days > 0) {
+          return `${days}d ${pad2(hours)}h ${pad2(minutes)}m ${pad2(seconds)}s`;
+        }
+        return `${pad2(hours)}h ${pad2(minutes)}m ${pad2(seconds)}s`;
+      }
+
+      // ============================================================
+      // Render Hero Spotlight Card
+      // ============================================================
+      function updateHero(nowMs) {
+        // Find currently live exam first, otherwise first upcoming exam
+        let spotlight = null;
+        let spotlightStatus = null;
+
+        for (const exam of EXAM_DATA) {
+          const st = getExamStatus(exam, nowMs);
+          if (st.state === 'live') {
+            spotlight = exam;
+            spotlightStatus = st;
+            break;
+          }
+          if (!spotlight && st.state === 'upcoming') {
+            spotlight = exam;
+            spotlightStatus = st;
+          }
+        }
+
+        if (!spotlight) {
+          // All exams completed
+          heroBadge.className = 'inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide uppercase bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
+          heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> All Completed`;
+          heroSubLabel.textContent = 'Routine Finished';
+          heroSubject.textContent = '৫২তম বিসিএস প্রিলি';
+          heroDateText.textContent = '৯টি পরীক্ষা সম্পন্ন';
+          heroMeta.innerHTML = '';
+          countdownGrid.classList.add('hidden');
+          allCompletedBanner.classList.remove('hidden');
+          return;
+        }
+
+        countdownGrid.classList.remove('hidden');
+        allCompletedBanner.classList.add('hidden');
+
+        if (spotlightStatus.state === 'live') {
+          heroBadge.className = 'inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide uppercase bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/35';
+          heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span> LIVE NOW`;
+          heroSubLabel.textContent = 'Time Remaining in 32-Hour Window';
+        } else {
+          heroBadge.className = 'inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide uppercase bg-indigo-500/20 text-indigo-600 dark:text-indigo-200 border border-indigo-400/30';
+          heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400"></span> Upcoming`;
+          heroSubLabel.textContent = 'Next Subject Final Exam';
+        }
+
+        heroDateText.textContent = spotlight.bnDate;
+        heroSubject.textContent = spotlight.subject;
+        heroMeta.innerHTML = `
+          <span class="glass-card px-2.5 py-1 rounded-full font-bangla">${spotlight.medium}</span>
+          <span class="glass-card px-2.5 py-1 rounded-full">${spotlight.marks}</span>
+          <span class="glass-card px-2.5 py-1 rounded-full">${spotlight.duration}</span>
+        `;
+
+        const { days, hours, minutes, seconds } = breakdownTime(spotlightStatus.diffMs);
+        cdDays.textContent = pad2(days);
+        cdHours.textContent = pad2(hours);
+        cdMinutes.textContent = pad2(minutes);
+        cdSeconds.textContent = pad2(seconds);
+      }
+
+      // ============================================================
+      // Render Progress Bar
+      // ============================================================
+      function updateProgress(nowMs) {
+        let completedCount = 0;
+        for (const exam of EXAM_DATA) {
+          const st = getExamStatus(exam, nowMs);
+          if (st.state === 'completed' || manualDoneMap[exam.id]) {
+            completedCount++;
+          }
+        }
+        const pct = (completedCount / EXAM_DATA.length) * 100;
+        progressCount.textContent = String(completedCount);
+        progressBar.style.width = `${pct}%`;
+      }
+
+      // ============================================================
+      // Render Routine List Cards
+      // ============================================================
+      function renderRoutineList(nowMs) {
+        const items = EXAM_DATA.map((exam) => {
+          const status = getExamStatus(exam, nowMs);
+          const isManuallyDone = Boolean(manualDoneMap[exam.id]);
+          const isDone = status.state === 'completed' || isManuallyDone;
+          return { exam, status, isManuallyDone, isDone };
+        }).filter(({ status, isDone }) => {
+          if (currentFilter === 'upcoming') return !isDone && (status.state === 'upcoming' || status.state === 'live');
+          if (currentFilter === 'completed') return isDone;
+          return true;
+        });
+
+        if (items.length === 0) {
+          routineList.innerHTML = `
+            <div class="glass-card rounded-2xl p-8 text-center">
+              <p class="text-sm font-medium" style="color: var(--text-secondary);">No exams match this filter.</p>
+            </div>
+          `;
+          return;
+        }
+
+        routineList.innerHTML = items.map(({ exam, status, isManuallyDone, isDone }) => {
+          let badgeHTML = '';
+          let countdownText = '';
+
+          if (status.state === 'live') {
+            badgeHTML = `
+              <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+                Live Now
+              </span>
+            `;
+            countdownText = `Ends in ${formatMiniCountdown(status.diffMs)}`;
+          } else if (status.state === 'completed' || isManuallyDone) {
+            badgeHTML = `
+              <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-400/25">
+                Completed
+              </span>
+            `;
+            countdownText = status.state === 'completed' ? 'Exam window ended' : 'Marked done';
+          } else {
+            badgeHTML = `
+              <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-200 border border-indigo-400/25">
+                Upcoming
+              </span>
+            `;
+            countdownText = `In ${formatMiniCountdown(status.diffMs)}`;
+          }
+
+          return `
+            <article class="glass-card glass-card-interactive rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isDone ? 'opacity-75' : ''}">
+              <div class="flex items-start gap-3.5">
+                <input
+                  type="checkbox"
+                  class="glass-check mt-1"
+                  data-exam-id="${exam.id}"
+                  aria-label="Mark ${exam.subject} as completed"
+                  ${isDone ? 'checked' : ''}
+                  ${status.state === 'completed' ? 'disabled' : ''}
+                />
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-xs font-medium font-bangla" style="color: var(--text-secondary);">${exam.bnDate}</span>
+                    ${badgeHTML}
+                  </div>
+                  <h4 class="text-base sm:text-lg font-semibold font-bangla ${isDone ? 'line-through decoration-1' : ''}" style="color: var(--text-primary);">
+                    ${exam.subject}
+                  </h4>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-xs" style="color: var(--text-muted);">
+                    <span class="font-bangla">${exam.medium}</span>
+                    <span>•</span>
+                    <span>${exam.marks}</span>
+                    <span>•</span>
+                    <span>${exam.duration}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sm:text-right pl-8 sm:pl-0 shrink-0">
+                <div class="text-xs font-medium tabular ${status.state === 'live' ? 'text-emerald-500 dark:text-emerald-300' : ''}" style="${status.state !== 'live' ? 'color: var(--text-secondary);' : ''}">
+                  ${countdownText}
+                </div>
+                <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">
+                  ${exam.enDate}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Event Delegation for manual checkboxes
+      routineList.addEventListener('change', (e) => {
+        const target = e.target;
+        if (target && target.matches('.glass-check')) {
+          const examId = target.getAttribute('data-exam-id');
+          if (examId) {
+            if (target.checked) {
+              manualDoneMap[examId] = true;
+            } else {
+              delete manualDoneMap[examId];
+            }
+            saveManualDone();
+            tick();
+          }
+        }
+      });
+
+      // Filter Pill Click Handlers
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter') || 'all';
+          filterButtons.forEach((b) => {
+            if (b === btn) {
+              b.classList.add('filter-pill-active');
+              b.style.color = '';
+            } else {
+              b.classList.remove('filter-pill-active');
+              b.style.color = 'var(--text-secondary)';
+            }
+          });
+          tick();
+        });
+      });
+
+      // ============================================================
+      // Real-Time Tick Loop
+      // ============================================================
+      function tick() {
+        const nowMs = Date.now();
+        updateHero(nowMs);
+        updateProgress(nowMs);
+        renderRoutineList(nowMs);
+      }
+
+      // Initialize
+      initTheme();
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
