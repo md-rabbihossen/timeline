@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="bn" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>৫২তম বিসিএস প্রিলি — এক্সাম রুটিন ট্র্যাকার</title>
+  <meta name="theme-color" content="#09090b" />
+  <meta name="description" content="Timeline — Minimalistic real-time countdown tracker for exams, university schedules, and important days." />
+  <title>Timeline — Schedule & Event Tracker</title>
 
-  <!-- Google Fonts: Hind Siliguri (Bangla) + Inter (Numbers & English) -->
+  <!-- Minimalistic Monochrome SVG App Icon (Inline Data URI) -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='0.2' stroke-width='1.5'/%3E%3Cline x1='20' y1='16' x2='20' y2='48' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='22' r='4.5' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='36' r='3.5' fill='%2309090b' stroke='%23ffffff' stroke-width='2.5'/%3E%3Cline x1='31' y1='22' x2='47' y2='22' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='31' y1='36' x2='43' y2='36' stroke='%23ffffff' stroke-opacity='0.65' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='31' y1='46' x2='39' y2='46' stroke='%23ffffff' stroke-opacity='0.4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter + Hind Siliguri (Bangla support) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,7 +33,7 @@
 
   <style>
     /* ============================================================
-       Liquid Glass Design Tokens & Ambient Mesh Background
+       Liquid Glass Design Tokens & Ambient Mesh Background (Exact Match)
        ============================================================ */
     :root {
       --bg-base: #f0f4f8;
@@ -66,9 +71,7 @@
       --orb-opacity: 0.42;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       background-color: var(--bg-base);
@@ -98,50 +101,27 @@
     }
 
     .orb-1 {
-      width: 55vw;
-      height: 55vw;
-      max-width: 720px;
-      max-height: 720px;
+      width: 55vw; height: 55vw; max-width: 720px; max-height: 720px;
       background: radial-gradient(circle, #4f46e5 0%, #312e81 65%, transparent 100%);
-      top: -15%;
-      left: -10%;
+      top: -15%; left: -10%;
       animation: float1 22s ease-in-out infinite alternate;
     }
-
     .orb-2 {
-      width: 50vw;
-      height: 50vw;
-      max-width: 650px;
-      max-height: 650px;
+      width: 50vw; height: 50vw; max-width: 650px; max-height: 650px;
       background: radial-gradient(circle, #7c3aed 0%, #5b21b6 65%, transparent 100%);
-      top: 18%;
-      right: -12%;
+      top: 18%; right: -12%;
       animation: float2 26s ease-in-out infinite alternate;
     }
-
     .orb-3 {
-      width: 48vw;
-      height: 48vw;
-      max-width: 600px;
-      max-height: 600px;
+      width: 48vw; height: 48vw; max-width: 600px; max-height: 600px;
       background: radial-gradient(circle, #06b6d4 0%, #0e7490 65%, transparent 100%);
-      bottom: -18%;
-      left: 20%;
+      bottom: -18%; left: 20%;
       animation: float3 24s ease-in-out infinite alternate;
     }
 
-    @keyframes float1 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(8%, 10%) scale(1.08); }
-    }
-    @keyframes float2 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-10%, 12%) scale(1.06); }
-    }
-    @keyframes float3 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(12%, -8%) scale(1.1); }
-    }
+    @keyframes float1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(8%, 10%) scale(1.08); } }
+    @keyframes float2 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-10%, 12%) scale(1.06); } }
+    @keyframes float3 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(12%, -8%) scale(1.1); } }
 
     /* Core Liquid Glass Surface */
     .glass-card {
@@ -167,22 +147,18 @@
       transform: translateY(-2px);
     }
 
-    /* Tabular numbers prevent countdown jitter */
     .tabular {
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum";
     }
 
-    /* Subtle pulse for LIVE NOW dot */
     @keyframes livePulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(1.35); }
     }
-    .live-dot {
-      animation: livePulse 1.8s ease-in-out infinite;
-    }
+    .live-dot { animation: livePulse 1.8s ease-in-out infinite; }
 
-    /* Custom subtle checkbox */
+    /* Custom subtle checkbox (exact match) */
     .glass-check {
       appearance: none;
       -webkit-appearance: none;
@@ -213,8 +189,6 @@
     .glass-check:checked::before {
       transform: scale(1);
     }
-
-    /* Light-mode adjustment for check border */
     html:not(.dark) .glass-check {
       border-color: rgba(15, 23, 42, 0.25);
       background: rgba(255, 255, 255, 0.6);
@@ -222,67 +196,66 @@
 
     .filter-pill-active {
       background: var(--pill-active-bg);
-      color: var(--pill-active-text);
+      color: var(--pill-active-text) !important;
       border-color: var(--glass-border);
       box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
-    /* Liquid Glass Modal & Inputs */
+    /* Modals & Drawer */
     .modal-backdrop {
       background: rgba(7, 11, 20, 0.45);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       transition: opacity 0.28s ease, visibility 0.28s ease;
     }
-
     html:not(.dark) .modal-backdrop {
       background: rgba(15, 23, 42, 0.28);
     }
-
     .modal-backdrop.modal-hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
-
     .modal-panel {
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
     }
-
     .modal-hidden .modal-panel {
       transform: scale(0.94) translateY(12px);
       opacity: 0;
     }
 
+    /* Slide-over Hamburger Drawer */
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-hidden .drawer-panel {
+      transform: translateX(100%);
+    }
+
+    /* Glass Inputs */
     .glass-input {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--glass-border-subtle);
       color: var(--text-primary);
       transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
-
     html:not(.dark) .glass-input {
       background: rgba(255, 255, 255, 0.58);
       border-color: rgba(15, 23, 42, 0.14);
     }
-
-    .glass-input::placeholder {
-      color: var(--text-muted);
-    }
-
+    .glass-input::placeholder { color: var(--text-muted); }
     .glass-input:focus {
       outline: none;
       border-color: #6366f1;
       background: rgba(255, 255, 255, 0.12);
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
     }
-
     html:not(.dark) .glass-input:focus {
       background: rgba(255, 255, 255, 0.85);
     }
 
-    /* Improve native date picker icon contrast in dark mode */
-    html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+    html.dark input[type="date"]::-webkit-calendar-picker-indicator,
+    html.dark input[type="time"]::-webkit-calendar-picker-indicator {
       filter: invert(1) opacity(0.75);
       cursor: pointer;
     }
@@ -290,59 +263,59 @@
 </head>
 <body class="antialiased selection:bg-indigo-500/30">
 
-  <!-- Animated Ambient Mesh Background -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+  <!-- Main Layout Container -->
+  <div class="relative mx-auto max-w-4xl px-4 sm:px-6 py-7 sm:py-11 flex flex-col gap-6 sm:gap-8">
 
-  <!-- Main Container -->
-  <div class="relative mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-6 sm:gap-8">
-
-    <!-- Top Header -->
-    <header class="flex items-start sm:items-center justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium glass-card mb-2.5" style="color: var(--text-secondary);">
-          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-          <span class="font-bangla">উত্তরণ • ক্যারিয়ার এন্ড স্কিলস একাডেমি</span>
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <!-- Minimalistic Monochrome Brand Icon -->
+        <div class="w-11 h-11 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border border-white/15 flex items-center justify-center shadow-lg shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <line x1="20" y1="14" x2="20" y2="50" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="20" cy="21" r="5" fill="#ffffff"/>
+            <circle cx="20" cy="36" r="4" fill="#09090b" stroke="#ffffff" stroke-width="3"/>
+            <line x1="32" y1="21" x2="49" y2="21" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="32" y1="36" x2="44" y2="36" stroke="#ffffff" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+            <line x1="32" y1="47" x2="40" y2="47" stroke="#ffffff" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/>
+          </svg>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight font-bangla" style="color: var(--text-primary);">
-          ৫২তম বিসিএস প্রিলি
-        </h1>
-        <p class="text-sm sm:text-base font-bangla mt-0.5" style="color: var(--text-secondary);">
-          সাবজেক্ট ফাইনাল এক্সাম রুটিন (অনলাইন)
-        </p>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--text-primary);">
+            Timeline
+          </h1>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+            <span id="syncStatus" class="text-[11px] font-medium" style="color: var(--text-muted);">
+              Connecting to cloud...
+            </span>
+          </div>
+        </div>
       </div>
 
-      <!-- Light / Dark Glass Toggle -->
+      <!-- Top Right Controls: + Add + Hamburger Menu -->
       <div class="flex items-center gap-2 shrink-0">
         <button
           id="openAddModalBtn"
           type="button"
-          class="glass-card glass-card-interactive px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl inline-flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer"
+          class="glass-card glass-card-interactive px-3.5 sm:px-4 py-2.5 rounded-2xl inline-flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer"
           style="color: var(--text-primary);"
         >
           <svg class="w-4 h-4 text-cyan-500 dark:text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
           </svg>
-          <span>Add Exam</span>
+          <span>Add</span>
         </button>
 
         <button
-          id="themeToggle"
+          id="openMenuBtn"
           type="button"
-          aria-label="Toggle Light/Dark Mode"
-          class="glass-card glass-card-interactive p-3 rounded-2xl flex items-center justify-center shrink-0 cursor-pointer"
+          aria-label="Open menu"
+          class="glass-card glass-card-interactive p-2.5 rounded-2xl flex items-center justify-center cursor-pointer"
           style="color: var(--text-primary);"
         >
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
-          </svg>
-          <!-- Moon Icon (shown in light mode) -->
-          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
           </svg>
         </button>
       </div>
@@ -350,32 +323,28 @@
 
     <!-- Hero Spotlight Card: Live Countdown -->
     <section id="heroCard" class="glass-card-hero rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-      <!-- Subtle top specular sheen -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div id="heroBadge" class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide uppercase">
-          <!-- Populated dynamically -->
+        <div id="heroBadge" class="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-wider uppercase border border-zinc-400/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+          <span>Standby</span>
         </div>
-        <div id="heroDateText" class="text-xs sm:text-sm font-medium font-bangla" style="color: var(--text-secondary);">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="heroDateText" class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);"></div>
       </div>
 
       <div class="mb-6">
-        <p class="text-xs uppercase tracking-widest font-medium mb-1" style="color: var(--text-muted);" id="heroSubLabel">
-          Next Subject Final Exam
+        <p id="heroSubLabel" class="text-[11px] uppercase tracking-widest font-medium mb-1" style="color: var(--text-muted);">
+          Next Event
         </p>
-        <h2 id="heroSubject" class="text-2xl sm:text-4xl font-bold font-bangla tracking-tight" style="color: var(--text-primary);">
-          —
+        <h2 id="heroTitle" class="text-2xl sm:text-4xl font-bold font-bangla tracking-tight" style="color: var(--text-primary);">
+          No upcoming events
         </h2>
-        <div id="heroMeta" class="flex flex-wrap items-center gap-2 mt-3 text-xs sm:text-sm" style="color: var(--text-secondary);">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="heroMeta" class="flex flex-wrap items-center gap-2 mt-3 text-xs sm:text-sm" style="color: var(--text-secondary);"></div>
       </div>
 
       <!-- Countdown Grid -->
-      <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4">
+      <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4 hidden">
         <div class="glass-card rounded-2xl p-3 sm:p-4 text-center">
           <div id="cdDays" class="text-2xl sm:text-4xl font-bold tabular tracking-tight">00</div>
           <div class="text-[11px] sm:text-xs font-medium mt-1" style="color: var(--text-muted);">Days</div>
@@ -394,10 +363,14 @@
         </div>
       </div>
 
-      <!-- Completed State Message (hidden unless all exams done) -->
-      <div id="allCompletedBanner" class="hidden glass-card rounded-2xl p-5 text-center">
-        <p class="text-lg font-semibold font-bangla">অভিনন্দন! সকল সাবজেক্ট ফাইনাল পরীক্ষা সম্পন্ন হয়েছে।</p>
-        <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">All 9 exams in the 52nd BCS Preli routine have concluded.</p>
+      <!-- Empty / Completed Banner -->
+      <div id="heroEmptyState" class="glass-card rounded-2xl p-5 text-center">
+        <p class="text-sm sm:text-base font-medium" style="color: var(--text-primary);">
+          Your timeline is clear.
+        </p>
+        <p class="text-xs mt-1" style="color: var(--text-muted);">
+          Click <strong class="font-semibold">+ Add</strong> to schedule an exam, university test, or important day.
+        </p>
       </div>
     </section>
 
@@ -405,12 +378,12 @@
     <section class="glass-card rounded-3xl p-5 sm:p-6">
       <div class="flex items-center justify-between gap-4 mb-3">
         <div>
-          <h3 class="text-sm font-semibold font-bangla" style="color: var(--text-primary);">এক্সাম প্রগ্রেস</h3>
-          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Auto-tracked by schedule & manual checkmarks</p>
+          <h3 class="text-sm font-semibold" style="color: var(--text-primary);">Progress</h3>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Synced across all your devices in real time</p>
         </div>
         <div class="text-right">
           <span id="progressCount" class="text-lg font-bold tabular" style="color: var(--text-primary);">0</span>
-          <span id="progressTotal" class="text-sm tabular" style="color: var(--text-muted);"> / 9</span>
+          <span id="progressTotal" class="text-sm tabular" style="color: var(--text-muted);"> / 0</span>
         </div>
       </div>
       <div class="w-full h-2.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
@@ -422,13 +395,11 @@
       </div>
     </section>
 
-    <!-- Filter Pills & List Header -->
+    <!-- Filters & Events List -->
     <section class="flex flex-col gap-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <h3 class="text-base sm:text-lg font-semibold font-bangla" style="color: var(--text-primary);">
-          সম্পূর্ণ রুটিন
-        </h3>
-        <div class="glass-card p-1 rounded-full inline-flex items-center gap-1" role="tablist" aria-label="Filter exams">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Status Filter Pills -->
+        <div class="glass-card p-1 rounded-full inline-flex items-center gap-1 self-start" role="tablist">
           <button type="button" data-filter="all" class="filter-pill filter-pill-active px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border border-transparent cursor-pointer">
             All
           </button>
@@ -439,722 +410,715 @@
             Completed
           </button>
         </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+          <button type="button" data-cat="all" class="cat-pill filter-pill-active glass-card px-3 py-1 rounded-full text-[11px] font-medium cursor-pointer border border-transparent">
+            All Types
+          </button>
+          <button type="button" data-cat="Exam" class="cat-pill glass-card px-3 py-1 rounded-full text-[11px] font-medium cursor-pointer border border-transparent" style="color: var(--text-secondary);">
+            Exam
+          </button>
+          <button type="button" data-cat="University" class="cat-pill glass-card px-3 py-1 rounded-full text-[11px] font-medium cursor-pointer border border-transparent" style="color: var(--text-secondary);">
+            University
+          </button>
+          <button type="button" data-cat="Important Day" class="cat-pill glass-card px-3 py-1 rounded-full text-[11px] font-medium cursor-pointer border border-transparent" style="color: var(--text-secondary);">
+            Important Day
+          </button>
+          <button type="button" data-cat="Custom" class="cat-pill glass-card px-3 py-1 rounded-full text-[11px] font-medium cursor-pointer border border-transparent" style="color: var(--text-secondary);">
+            Custom
+          </button>
+        </div>
       </div>
 
-      <!-- Exam Routine Cards Container -->
-      <div id="routineList" class="grid grid-cols-1 gap-3.5">
-        <!-- Populated dynamically by JS -->
+      <!-- Event Cards Container -->
+      <div id="eventsList" class="grid grid-cols-1 gap-3.5">
+        <div class="glass-card rounded-2xl p-8 text-center">
+          <p class="text-sm" style="color: var(--text-muted);">Loading events from Timeline Cloud...</p>
+        </div>
       </div>
     </section>
 
-    <!-- Footer Note -->
-    <footer class="glass-card rounded-2xl px-5 py-4 text-center mt-2">
-      <p class="text-xs sm:text-sm font-bangla font-medium" style="color: var(--text-secondary);">
-        অনলাইন লাইভ এক্সামের সময়: রাত ১২:০০ টা থেকে পরবর্তী ৩২ ঘণ্টা পর্যন্ত
-      </p>
-      <p class="text-[11px] mt-1" style="color: var(--text-muted);">
-        All times are shown in Bangladesh Standard Time (BST / UTC+6)
+    <!-- Minimal Footer -->
+    <footer class="text-center py-2">
+      <p class="text-[11px]" style="color: var(--text-muted);">
+        Timeline • Real-time synced schedule & countdown tracker
       </p>
     </footer>
   </div>
 
-  <!-- Add Exam Liquid Glass Modal Popup -->
-  <div
-    id="addExamModal"
-    class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalTitle"
-  >
+  <!-- Slide-Over Hamburger Menu Drawer -->
+  <div id="menuDrawer" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-panel glass-card-hero h-full w-full max-w-xs p-6 flex flex-col justify-between border-l border-zinc-400/20">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <span class="text-lg font-bold tracking-tight" style="color: var(--text-primary);">Menu</span>
+          <button id="closeMenuBtn" type="button" aria-label="Close menu" class="glass-card glass-card-interactive p-2 rounded-xl cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-2.5">
+          <!-- Add Event -->
+          <button id="menuAddBtn" type="button" class="glass-card glass-card-interactive w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-medium cursor-pointer text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>Add New Event</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="menuThemeBtn" type="button" class="glass-card glass-card-interactive w-full px-4 py-3 rounded-2xl flex items-center justify-between text-sm font-medium cursor-pointer text-left">
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+              </svg>
+              <svg class="w-4 h-4 shrink-0 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+              </svg>
+              <span id="menuThemeLabel">Switch to Light Mode</span>
+            </span>
+          </button>
+
+          <!-- Install App (Chrome PWA) -->
+          <button id="installAppBtn" type="button" class="glass-card glass-card-interactive w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-medium cursor-pointer text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span id="installBtnText">Install Timeline App</span>
+          </button>
+
+          <!-- Export JSON Backup -->
+          <button id="exportJsonBtn" type="button" class="glass-card glass-card-interactive w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-medium cursor-pointer text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+            </svg>
+            <span>Export JSON Backup</span>
+          </button>
+
+          <!-- Clear Completed Events -->
+          <button id="clearCompletedBtn" type="button" class="glass-card glass-card-interactive w-full px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-medium cursor-pointer text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+            </svg>
+            <span>Clear Completed</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Cloud Status Info -->
+      <div class="glass-card rounded-2xl p-3.5 text-xs" style="color: var(--text-muted);">
+        <div class="font-semibold mb-1" style="color: var(--text-secondary);">Timeline Cloud Sync</div>
+        <div id="menuUid" class="truncate tabular">Anonymous session</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Event Modal -->
+  <div id="eventModal" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel glass-card-hero rounded-3xl w-full max-w-md p-6 sm:p-7 relative overflow-hidden">
-      <!-- Top specular sheen -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"></div>
 
       <div class="flex items-start justify-between gap-4 mb-5">
         <div>
-          <h3 id="modalTitle" class="text-xl font-bold font-bangla" style="color: var(--text-primary);">
-            Add Custom Exam
-          </h3>
-          <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-            Automatically sorted by date & saved locally
-          </p>
+          <h3 id="modalTitle" class="text-xl font-bold" style="color: var(--text-primary);">Add Event</h3>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Exams, university tests, or important days</p>
         </div>
-        <button
-          id="closeAddModalBtn"
-          type="button"
-          aria-label="Close modal"
-          class="glass-card glass-card-interactive p-2 rounded-xl cursor-pointer"
-          style="color: var(--text-secondary);"
-        >
+        <button id="closeEventModalBtn" type="button" aria-label="Close modal" class="glass-card glass-card-interactive p-2 rounded-xl cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <form id="addExamForm" class="flex flex-col gap-4">
+      <form id="eventForm" class="flex flex-col gap-4">
+        <input type="hidden" id="editEventId" />
+
         <div>
-          <label for="inputSubject" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
-            Subject Name <span class="text-rose-400">*</span>
+          <label for="inputTitle" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+            Title / Subject <span class="opacity-60">*</span>
           </label>
-          <input
-            id="inputSubject"
-            type="text"
-            required
-            placeholder="e.g., মডেল টেস্ট - ১ / Model Test"
-            class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bangla"
-          />
+          <input id="inputTitle" type="text" required placeholder="e.g., Data Structures Final / Mom's Birthday" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bangla" />
         </div>
 
         <div>
-          <label for="inputDate" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
-            Exam Date <span class="text-rose-400">*</span>
+          <label for="inputCategory" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+            Category
           </label>
-          <input
-            id="inputDate"
-            type="date"
-            required
-            class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm tabular"
-          />
+          <select id="inputCategory" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm cursor-pointer">
+            <option value="Exam">Exam</option>
+            <option value="University">University</option>
+            <option value="Important Day">Important Day</option>
+            <option value="Custom">Custom</option>
+          </select>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="inputMarks" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
-              Marks
+            <label for="inputDate" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+              Date <span class="opacity-60">*</span>
             </label>
-            <input
-              id="inputMarks"
-              type="text"
-              value="MCQ 100 Marks"
-              class="glass-input w-full rounded-xl px-3 py-2 text-xs"
-            />
+            <input id="inputDate" type="date" required class="glass-input w-full rounded-xl px-3 py-2.5 text-sm tabular" />
           </div>
+          <div>
+            <label for="inputTime" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+              Time
+            </label>
+            <input id="inputTime" type="time" value="00:00" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm tabular" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="inputDuration" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
-              Duration
+              Duration (Optional)
             </label>
-            <input
-              id="inputDuration"
-              type="text"
-              value="01 Hr."
-              class="glass-input w-full rounded-xl px-3 py-2 text-xs"
-            />
+            <input id="inputDuration" type="text" placeholder="e.g., 2 Hr. / All Day" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm" />
           </div>
           <div>
-            <label for="inputMedium" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
-              Medium
+            <label for="inputDetails" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+              Details / Room (Optional)
             </label>
-            <input
-              id="inputMedium"
-              type="text"
-              value="অনলাইন"
-              class="glass-input w-full rounded-xl px-3 py-2 text-xs font-bangla"
-            />
+            <input id="inputDetails" type="text" placeholder="e.g., Room 302 / Online" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm font-bangla" />
           </div>
         </div>
 
         <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button
-            id="cancelAddModalBtn"
-            type="button"
-            class="glass-card glass-card-interactive px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium cursor-pointer"
-            style="color: var(--text-secondary);"
-          >
+          <button id="cancelEventModalBtn" type="button" class="glass-card glass-card-interactive px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium cursor-pointer">
             Cancel
           </button>
-          <button
-            type="submit"
-            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-indigo-500/25 cursor-pointer"
-          >
-            Add to Routine
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-indigo-500/25 cursor-pointer">
+            Save Event
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <script>
-    (function () {
-      'use strict';
+  <!-- Custom Confirm Modal (no native alert/confirm) -->
+  <div id="confirmModal" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="modal-panel glass-card-hero rounded-3xl w-full max-w-sm p-6 text-center">
+      <h4 id="confirmTitle" class="text-base font-bold mb-1.5">Are you sure?</h4>
+      <p id="confirmMessage" class="text-xs mb-5" style="color: var(--text-secondary);">This will update for all connected devices.</p>
+      <div class="flex items-center justify-center gap-2.5">
+        <button id="confirmCancelBtn" type="button" class="glass-card glass-card-interactive px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
 
-      // ============================================================
-      // Exam Routine Data (BST = UTC+6)
-      // Live window starts at 00:00:00 on exam date & lasts 32 hours
-      // ============================================================
-      const EXAM_DATA = [
-        {
-          id: 'exam-1',
-          dateISO: '2027-01-03T00:00:00+06:00',
-          bnDate: '০৩-০১-২৭ (রবিবার)',
-          enDate: '03 Jan 2027 • Sunday',
-          subject: 'ইংরেজি ভাষা ও সাহিত্য',
-          medium: 'অনলাইন',
-          marks: 'MCQ 200 Marks',
-          duration: '02 Hr.'
-        },
-        {
-          id: 'exam-2',
-          dateISO: '2027-01-08T00:00:00+06:00',
-          bnDate: '০৮-০১-২৭ (শুক্রবার)',
-          enDate: '08 Jan 2027 • Friday',
-          subject: 'গাণিতিক যুক্তি',
-          medium: 'অনলাইন',
-          marks: 'MCQ 100 Marks',
-          duration: '01 Hr. 30 min.'
-        },
-        {
-          id: 'exam-3',
-          dateISO: '2027-01-15T00:00:00+06:00',
-          bnDate: '১৫-০১-২৭ (শুক্রবার)',
-          enDate: '15 Jan 2027 • Friday',
-          subject: 'বাংলা ভাষা ও সাহিত্য',
-          medium: 'অনলাইন',
-          marks: 'MCQ 200 Marks',
-          duration: '02 Hr.'
-        },
-        {
-          id: 'exam-4',
-          dateISO: '2027-01-22T00:00:00+06:00',
-          bnDate: '২২-০১-২৭ (শুক্রবার)',
-          enDate: '22 Jan 2027 • Friday',
-          subject: 'সাধারণ বিজ্ঞান',
-          medium: 'অনলাইন',
-          marks: 'MCQ 100 Marks',
-          duration: '01 Hr.'
-        },
-        {
-          id: 'exam-5',
-          dateISO: '2027-01-29T00:00:00+06:00',
-          bnDate: '২৯-০১-২৭ (শুক্রবার)',
-          enDate: '29 Jan 2027 • Friday',
-          subject: 'বাংলাদেশ বিষয়াবলি',
-          medium: 'অনলাইন',
-          marks: 'MCQ 200 Marks',
-          duration: '02 Hr.'
-        },
-        {
-          id: 'exam-6',
-          dateISO: '2027-02-05T00:00:00+06:00',
-          bnDate: '০৫-০২-২৭ (শুক্রবার)',
-          enDate: '05 Feb 2027 • Friday',
-          subject: 'কম্পিউটার ও তথ্যপ্রযুক্তি',
-          medium: 'অনলাইন',
-          marks: 'MCQ 100 Marks',
-          duration: '01 Hr.'
-        },
-        {
-          id: 'exam-7',
-          dateISO: '2027-02-12T00:00:00+06:00',
-          bnDate: '১২-০২-২৭ (শুক্রবার)',
-          enDate: '12 Feb 2027 • Friday',
-          subject: 'আন্তর্জাতিক বিষয়াবলি',
-          medium: 'অনলাইন',
-          marks: 'MCQ 200 Marks',
-          duration: '02 Hr.'
-        },
-        {
-          id: 'exam-8',
-          dateISO: '2027-02-19T00:00:00+06:00',
-          bnDate: '১৯-০২-২৭ (শুক্রবার)',
-          enDate: '19 Feb 2027 • Friday',
-          subject: 'মানসিক দক্ষতা',
-          medium: 'অনলাইন',
-          marks: 'MCQ 100 Marks',
-          duration: '01 Hr. 15 min.'
-        },
-        {
-          id: 'exam-9',
-          dateISO: '2027-02-26T00:00:00+06:00',
-          bnDate: '২৬-০২-২৭ (শুক্রবার)',
-          enDate: '26 Feb 2027 • Friday',
-          subject: 'নৈতিকতা ও ভূগোল',
-          medium: 'অনলাইন',
-          marks: 'MCQ 200 Marks',
-          duration: '02 Hr.'
-        }
-      ];
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div class="glass-card-hero px-4 py-2.5 rounded-full text-xs font-medium shadow-xl"></div>
+  </div>
 
-      const LIVE_WINDOW_MS = 32 * 60 * 60 * 1000; // 32 hours in milliseconds
-      const STORAGE_KEY_DONE = 'bcs52_manual_done';
-      const STORAGE_KEY_THEME = 'bcs52_theme';
-      const STORAGE_KEY_CUSTOM = 'bcs52_custom_exams';
+  <!-- Firebase + Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getDatabase, ref, onValue, push, set, update, remove } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-      const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-      const BN_DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
-      const EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    // ============================================================
+    // 1. Dynamic PWA Manifest & Service Worker (Chrome Install)
+    // ============================================================
+    const ICON_SVG_URL = document.getElementById('appFavicon').getAttribute('href');
+    const manifestObj = {
+      name: "Timeline",
+      short_name: "Timeline",
+      description: "Minimalistic real-time countdown tracker for exams, university schedules, and important days.",
+      start_url: location.href,
+      display: "standalone",
+      background_color: "#070b14",
+      theme_color: "#070b14",
+      icons: [
+        { src: ICON_SVG_URL, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+        { src: ICON_SVG_URL, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
 
-      let currentFilter = 'all';
-      let manualDoneMap = loadManualDone();
-      let customExams = loadCustomExams();
+    // Register Service Worker for Chrome PWA Installability (when hosted over https/localhost)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
 
-      // DOM Elements
-      const themeToggle = document.getElementById('themeToggle');
-      const openAddModalBtn = document.getElementById('openAddModalBtn');
-      const addExamModal = document.getElementById('addExamModal');
-      const closeAddModalBtn = document.getElementById('closeAddModalBtn');
-      const cancelAddModalBtn = document.getElementById('cancelAddModalBtn');
-      const addExamForm = document.getElementById('addExamForm');
-      const inputSubject = document.getElementById('inputSubject');
-      const inputDate = document.getElementById('inputDate');
-      const inputMarks = document.getElementById('inputMarks');
-      const inputDuration = document.getElementById('inputDuration');
-      const inputMedium = document.getElementById('inputMedium');
-      const heroBadge = document.getElementById('heroBadge');
-      const heroDateText = document.getElementById('heroDateText');
-      const heroSubLabel = document.getElementById('heroSubLabel');
-      const heroSubject = document.getElementById('heroSubject');
-      const heroMeta = document.getElementById('heroMeta');
-      const countdownGrid = document.getElementById('countdownGrid');
-      const allCompletedBanner = document.getElementById('allCompletedBanner');
-      const cdDays = document.getElementById('cdDays');
-      const cdHours = document.getElementById('cdHours');
-      const cdMinutes = document.getElementById('cdMinutes');
-      const cdSeconds = document.getElementById('cdSeconds');
-      const progressCount = document.getElementById('progressCount');
-      const progressTotal = document.getElementById('progressTotal');
-      const progressBar = document.getElementById('progressBar');
-      const routineList = document.getElementById('routineList');
-      const filterButtons = document.querySelectorAll('.filter-pill');
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtnText').textContent = 'Install Timeline App';
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      showToast('Timeline installed successfully');
+    });
 
-      // ============================================================
-      // LocalStorage Helpers
-      // ============================================================
-      function loadManualDone() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY_DONE);
-          return saved ? JSON.parse(saved) : {};
-        } catch (e) {
-          return {};
-        }
-      }
+    // ============================================================
+    // 2. Firebase Initialization (Realtime DB + Anonymous Auth)
+    // ============================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyAgCUaiG2o8m4W2CzBQnioLDBeVRJ4HEKs",
+      authDomain: "simple-routine-a3703.firebaseapp.com",
+      databaseURL: "https://simple-routine-a3703-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "simple-routine-a3703",
+      storageBucket: "simple-routine-a3703.firebasestorage.app",
+      messagingSenderId: "9581739023",
+      appId: "1:9581739023:web:a3a3a667195aa716d7f77a",
+      measurementId: "G-4GKG0WNR1E"
+    };
 
-      function saveManualDone() {
-        try {
-          localStorage.setItem(STORAGE_KEY_DONE, JSON.stringify(manualDoneMap));
-        } catch (e) {
-          // Ignore storage quota errors
-        }
-      }
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const eventsRef = ref(db, 'timeline/events');
 
-      function loadCustomExams() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY_CUSTOM);
-          const parsed = saved ? JSON.parse(saved) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (e) {
-          return [];
-        }
-      }
+    // ============================================================
+    // 3. State & DOM Elements
+    // ============================================================
+    let events = [];
+    let currentFilter = 'all';
+    let currentCategory = 'all';
+    let currentUser = null;
+    let confirmCallback = null;
 
-      function saveCustomExams() {
-        try {
-          localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customExams));
-        } catch (e) {
-          // Ignore storage quota errors
-        }
-      }
+    const syncDot = document.getElementById('syncDot');
+    const syncStatus = document.getElementById('syncStatus');
+    const menuUid = document.getElementById('menuUid');
+    const eventsList = document.getElementById('eventsList');
+    const heroBadge = document.getElementById('heroBadge');
+    const heroDateText = document.getElementById('heroDateText');
+    const heroSubLabel = document.getElementById('heroSubLabel');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroMeta = document.getElementById('heroMeta');
+    const countdownGrid = document.getElementById('countdownGrid');
+    const heroEmptyState = document.getElementById('heroEmptyState');
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMinutes = document.getElementById('cdMinutes');
+    const cdSeconds = document.getElementById('cdSeconds');
+    const progressCount = document.getElementById('progressCount');
+    const progressTotal = document.getElementById('progressTotal');
+    const progressBar = document.getElementById('progressBar');
 
-      // Combine default + custom exams sorted chronologically
-      function getAllExams() {
-        return [...EXAM_DATA, ...customExams].sort(
-          (a, b) => new Date(a.dateISO).getTime() - new Date(b.dateISO).getTime()
-        );
-      }
+    const menuDrawer = document.getElementById('menuDrawer');
+    const eventModal = document.getElementById('eventModal');
+    const eventForm = document.getElementById('eventForm');
+    const confirmModal = document.getElementById('confirmModal');
 
-      function toBanglaDigits(str) {
-        return String(str).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
-      }
+    // ============================================================
+    // 4. Helpers
+    // ============================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.firstElementChild.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2600);
+    }
 
-      function formatDatesFromInput(dateStr) {
-        // dateStr format: YYYY-MM-DD
-        const dateISO = `${dateStr}T00:00:00+06:00`;
-        const d = new Date(dateISO);
-        const [yyyy, mm, dd] = dateStr.split('-');
-        const yy = yyyy.slice(-2);
-        const dayIdx = d.getDay();
-        const bnDate = `${toBanglaDigits(dd)}-${toBanglaDigits(mm)}-${toBanglaDigits(yy)} (${BN_DAYS[dayIdx]})`;
-        const enDate = `${dd} ${EN_MONTHS[Number(mm) - 1]} ${yyyy} • ${EN_DAYS[dayIdx]}`;
-        return { dateISO, bnDate, enDate };
-      }
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onConfirm;
+      confirmModal.classList.remove('modal-hidden');
+    }
 
-      // ============================================================
-      // Modal Open / Close Logic
-      // ============================================================
-      function openAddModal() {
-        addExamModal.classList.remove('modal-hidden');
-        setTimeout(() => inputSubject.focus(), 60);
-      }
+    function pad2(n) { return String(Math.floor(Math.max(0, n))).padStart(2, '0'); }
 
-      function closeAddModal() {
-        addExamModal.classList.add('modal-hidden');
-      }
+    function breakdownTime(ms) {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      return {
+        days: Math.floor(s / 86400),
+        hours: Math.floor((s % 86400) / 3600),
+        minutes: Math.floor((s % 3600) / 60),
+        seconds: s % 60
+      };
+    }
 
-      openAddModalBtn.addEventListener('click', openAddModal);
-      closeAddModalBtn.addEventListener('click', closeAddModal);
-      cancelAddModalBtn.addEventListener('click', closeAddModal);
+    function formatMiniCountdown(ms) {
+      const { days, hours, minutes, seconds } = breakdownTime(ms);
+      if (days > 0) return `${days}d ${pad2(hours)}h ${pad2(minutes)}m`;
+      return `${pad2(hours)}h ${pad2(minutes)}m ${pad2(seconds)}s`;
+    }
 
-      addExamModal.addEventListener('click', (e) => {
-        if (e.target === addExamModal) {
-          closeAddModal();
-        }
-      });
+    function formatDisplayDateTime(dateStr, timeStr) {
+      if (!dateStr) return '';
+      const d = new Date(`${dateStr}T${timeStr || '00:00'}:00`);
+      const dateFmt = d.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      const timeFmt = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+      return `${dateFmt} • ${timeFmt}`;
+    }
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !addExamModal.classList.contains('modal-hidden')) {
-          closeAddModal();
-        }
-      });
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
 
-      addExamForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const subject = inputSubject.value.trim();
-        const dateStr = inputDate.value;
-        if (!subject || !dateStr) return;
+    // ============================================================
+    // 5. Auth & Realtime Database Subscription
+    // ============================================================
+    async function initFirebase() {
+      try {
+        const cred = await signInAnonymously(auth);
+        currentUser = cred.user;
+        syncDot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100';
+        syncStatus.textContent = 'Synced live';
+        menuUid.textContent = `ID: ${currentUser.uid}`;
 
-        const { dateISO, bnDate, enDate } = formatDatesFromInput(dateStr);
-        const newExam = {
-          id: `custom-${Date.now()}`,
-          isCustom: true,
-          dateISO,
-          bnDate,
-          enDate,
-          subject,
-          medium: inputMedium.value.trim() || 'অনলাইন',
-          marks: inputMarks.value.trim() || 'MCQ 100 Marks',
-          duration: inputDuration.value.trim() || '01 Hr.'
-        };
-
-        customExams.push(newExam);
-        saveCustomExams();
-
-        // Reset form back to clean defaults
-        inputSubject.value = '';
-        inputDate.value = '';
-        inputMarks.value = 'MCQ 100 Marks';
-        inputDuration.value = '01 Hr.';
-        inputMedium.value = 'অনলাইন';
-
-        closeAddModal();
-        tick();
-      });
-
-      // ============================================================
-      // Theme Initialization & Toggle
-      // ============================================================
-      function initTheme() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY_THEME);
-          if (saved === 'light') {
-            document.documentElement.classList.remove('dark');
-          } else {
-            document.documentElement.classList.add('dark');
+        onValue(eventsRef, (snapshot) => {
+          const val = snapshot.val();
+          const list = [];
+          if (val) {
+            for (const [id, data] of Object.entries(val)) {
+              list.push({ id, ...data });
+            }
           }
-        } catch (e) {
-          document.documentElement.classList.add('dark');
-        }
+          list.sort((a, b) => new Date(`${a.date}T${a.time || '00:00'}:00`).getTime() - new Date(`${b.date}T${b.time || '00:00'}:00`).getTime());
+          events = list;
+          tick();
+        }, (err) => {
+          syncDot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-500';
+          syncStatus.textContent = 'Database rules blocked';
+          console.error('RTDB read error:', err);
+          eventsList.innerHTML = `
+            <div class="glass-card rounded-2xl p-6 text-center text-xs leading-relaxed flex flex-col items-center gap-3" style="color: var(--text-secondary);">
+              <div>
+                <strong>Permission denied at <code>/timeline/events</code></strong><br/>
+                In Firebase Console → <strong>Realtime Database → Rules</strong>, set:<br/>
+                <code class="inline-block mt-2 px-3 py-1.5 rounded-xl bg-zinc-500/10 text-[11px]">{ "rules": { "timeline": { "events": { ".read": "auth != null", ".write": "auth != null" } } } }</code><br/>
+                <span class="inline-block mt-2 opacity-80">Then click <strong>Publish</strong> and retry below.</span>
+              </div>
+              <button type="button" id="retrySyncBtn" class="glass-card glass-card-interactive px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer" style="color: var(--text-primary);">
+                Retry Sync
+              </button>
+            </div>`;
+          const retryBtn = document.getElementById('retrySyncBtn');
+          if (retryBtn) {
+            retryBtn.addEventListener('click', () => {
+              syncStatus.textContent = 'Reconnecting...';
+              initFirebase();
+            });
+          }
+        });
+      } catch (err) {
+        syncDot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-500';
+        syncStatus.textContent = 'Auth disabled';
+        console.error('Auth error:', err);
+        showToast('Enable Anonymous Auth in Firebase Console');
       }
+    }
 
-      themeToggle.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        try {
-          localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
-        } catch (e) {
-          // Ignore
-        }
+    // ============================================================
+    // 6. Theme Logic
+    // ============================================================
+    function updateThemeLabel() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('menuThemeLabel').textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('timeline_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      updateThemeLabel();
+    }
+    try {
+      if (localStorage.getItem('timeline_theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+      }
+    } catch (e) {}
+    updateThemeLabel();
+
+    // ============================================================
+    // 7. Render UI
+    // ============================================================
+    function tick() {
+      const now = Date.now();
+      const sorted = events.map((ev) => {
+        const targetMs = new Date(`${ev.date}T${ev.time || '00:00'}:00`).getTime();
+        const isPast = now >= targetMs;
+        const isDone = Boolean(ev.completed) || isPast;
+        return { ...ev, targetMs, diffMs: targetMs - now, isPast, isDone };
       });
 
-      // ============================================================
-      // Time & Status Calculations
-      // ============================================================
-      function getExamStatus(exam, nowMs) {
-        const startMs = new Date(exam.dateISO).getTime();
-        const endMs = startMs + LIVE_WINDOW_MS;
-
-        if (nowMs >= endMs) {
-          return { state: 'completed', startMs, endMs, diffMs: 0 };
-        }
-        if (nowMs >= startMs && nowMs < endMs) {
-          return { state: 'live', startMs, endMs, diffMs: endMs - nowMs };
-        }
-        return { state: 'upcoming', startMs, endMs, diffMs: startMs - nowMs };
-      }
-
-      function pad2(num) {
-        return String(Math.floor(Math.max(0, num))).padStart(2, '0');
-      }
-
-      function breakdownTime(ms) {
-        const totalSec = Math.max(0, Math.floor(ms / 1000));
-        const days = Math.floor(totalSec / 86400);
-        const hours = Math.floor((totalSec % 86400) / 3600);
-        const minutes = Math.floor((totalSec % 3600) / 60);
-        const seconds = totalSec % 60;
-        return { days, hours, minutes, seconds };
-      }
-
-      function formatMiniCountdown(ms) {
-        const { days, hours, minutes, seconds } = breakdownTime(ms);
-        if (days > 0) {
-          return `${days}d ${pad2(hours)}h ${pad2(minutes)}m ${pad2(seconds)}s`;
-        }
-        return `${pad2(hours)}h ${pad2(minutes)}m ${pad2(seconds)}s`;
-      }
-
-      // ============================================================
-      // Render Hero Spotlight Card
-      // ============================================================
-      function updateHero(nowMs, allExams) {
-        // Find currently live exam first, otherwise first upcoming exam
-        let spotlight = null;
-        let spotlightStatus = null;
-
-        for (const exam of allExams) {
-          const st = getExamStatus(exam, nowMs);
-          if (st.state === 'live') {
-            spotlight = exam;
-            spotlightStatus = st;
-            break;
-          }
-          if (!spotlight && st.state === 'upcoming') {
-            spotlight = exam;
-            spotlightStatus = st;
-          }
-        }
-
-        if (!spotlight) {
-          // All exams completed
-          heroBadge.className = 'inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide uppercase bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30';
-          heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> All Completed`;
-          heroSubLabel.textContent = 'Routine Finished';
-          heroSubject.textContent = '৫২তম বিসিএস প্রিলি';
-          heroDateText.textContent = `${toBanglaDigits(allExams.length)}টি পরীক্ষা সম্পন্ন`;
-          heroMeta.innerHTML = '';
-          countdownGrid.classList.add('hidden');
-          allCompletedBanner.classList.remove('hidden');
-          return;
-        }
-
+      // Update Hero Spotlight
+      const nextEv = sorted.find((ev) => !ev.isDone);
+      if (!nextEv) {
+        heroBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span><span>Standby</span>`;
+        heroDateText.textContent = '';
+        heroSubLabel.textContent = sorted.length ? 'All Completed' : 'Timeline';
+        heroTitle.textContent = sorted.length ? 'All events completed' : 'No upcoming events';
+        heroMeta.innerHTML = '';
+        countdownGrid.classList.add('hidden');
+        heroEmptyState.classList.remove('hidden');
+      } else {
         countdownGrid.classList.remove('hidden');
-        allCompletedBanner.classList.add('hidden');
-
-        if (spotlightStatus.state === 'live') {
-          heroBadge.className = 'inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide uppercase bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/35';
-          heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span> LIVE NOW`;
-          heroSubLabel.textContent = 'Time Remaining in 32-Hour Window';
-        } else {
-          heroBadge.className = 'inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide uppercase bg-indigo-500/20 text-indigo-600 dark:text-indigo-200 border border-indigo-400/30';
-          heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyan-400"></span> Upcoming`;
-          heroSubLabel.textContent = 'Next Subject Final Exam';
-        }
-
-        heroDateText.textContent = spotlight.bnDate;
-        heroSubject.textContent = spotlight.subject;
-        heroMeta.innerHTML = `
-          <span class="glass-card px-2.5 py-1 rounded-full font-bangla">${spotlight.medium}</span>
-          <span class="glass-card px-2.5 py-1 rounded-full">${spotlight.marks}</span>
-          <span class="glass-card px-2.5 py-1 rounded-full">${spotlight.duration}</span>
-        `;
-
-        const { days, hours, minutes, seconds } = breakdownTime(spotlightStatus.diffMs);
+        heroEmptyState.classList.add('hidden');
+        heroBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100 live-dot"></span><span>${escapeHtml(nextEv.category || 'Event')}</span>`;
+        heroDateText.textContent = formatDisplayDateTime(nextEv.date, nextEv.time);
+        heroSubLabel.textContent = 'Upcoming';
+        heroTitle.textContent = nextEv.title;
+        const metaParts = [];
+        if (nextEv.duration) metaParts.push(`<span class="glass-card px-2.5 py-1 rounded-full">${escapeHtml(nextEv.duration)}</span>`);
+        if (nextEv.details) metaParts.push(`<span class="glass-card px-2.5 py-1 rounded-full font-bangla">${escapeHtml(nextEv.details)}</span>`);
+        heroMeta.innerHTML = metaParts.join('');
+        const { days, hours, minutes, seconds } = breakdownTime(nextEv.diffMs);
         cdDays.textContent = pad2(days);
         cdHours.textContent = pad2(hours);
         cdMinutes.textContent = pad2(minutes);
         cdSeconds.textContent = pad2(seconds);
       }
 
-      // ============================================================
-      // Render Progress Bar
-      // ============================================================
-      function updateProgress(nowMs, allExams) {
-        let completedCount = 0;
-        for (const exam of allExams) {
-          const st = getExamStatus(exam, nowMs);
-          if (st.state === 'completed' || manualDoneMap[exam.id]) {
-            completedCount++;
-          }
-        }
-        const total = allExams.length || 1;
-        const pct = (completedCount / total) * 100;
-        progressCount.textContent = String(completedCount);
-        progressTotal.textContent = ` / ${allExams.length}`;
-        progressBar.style.width = `${pct}%`;
-      }
+      // Update Progress
+      const doneCount = sorted.filter((e) => e.isDone).length;
+      progressCount.textContent = String(doneCount);
+      progressTotal.textContent = ` / ${sorted.length}`;
+      progressBar.style.width = sorted.length ? `${(doneCount / sorted.length) * 100}%` : '0%';
 
-      // ============================================================
-      // Render Routine List Cards
-      // ============================================================
-      function renderRoutineList(nowMs, allExams) {
-        const items = allExams.map((exam) => {
-          const status = getExamStatus(exam, nowMs);
-          const isManuallyDone = Boolean(manualDoneMap[exam.id]);
-          const isDone = status.state === 'completed' || isManuallyDone;
-          return { exam, status, isManuallyDone, isDone };
-        }).filter(({ status, isDone }) => {
-          if (currentFilter === 'upcoming') return !isDone && (status.state === 'upcoming' || status.state === 'live');
-          if (currentFilter === 'completed') return isDone;
-          return true;
-        });
-
-        if (items.length === 0) {
-          routineList.innerHTML = `
-            <div class="glass-card rounded-2xl p-8 text-center">
-              <p class="text-sm font-medium" style="color: var(--text-secondary);">No exams match this filter.</p>
-            </div>
-          `;
-          return;
-        }
-
-        routineList.innerHTML = items.map(({ exam, status, isManuallyDone, isDone }) => {
-          let badgeHTML = '';
-          let countdownText = '';
-
-          if (status.state === 'live') {
-            badgeHTML = `
-              <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
-                Live Now
-              </span>
-            `;
-            countdownText = `Ends in ${formatMiniCountdown(status.diffMs)}`;
-          } else if (status.state === 'completed' || isManuallyDone) {
-            badgeHTML = `
-              <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-400/25">
-                Completed
-              </span>
-            `;
-            countdownText = status.state === 'completed' ? 'Exam window ended' : 'Marked done';
-          } else {
-            badgeHTML = `
-              <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-200 border border-indigo-400/25">
-                Upcoming
-              </span>
-            `;
-            countdownText = `In ${formatMiniCountdown(status.diffMs)}`;
-          }
-
-          return `
-            <article class="glass-card glass-card-interactive rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isDone ? 'opacity-75' : ''}">
-              <div class="flex items-start gap-3.5">
-                <input
-                  type="checkbox"
-                  class="glass-check mt-1"
-                  data-exam-id="${exam.id}"
-                  aria-label="Mark ${exam.subject} as completed"
-                  ${isDone ? 'checked' : ''}
-                  ${status.state === 'completed' ? 'disabled' : ''}
-                />
-                <div>
-                  <div class="flex flex-wrap items-center gap-2 mb-1">
-                    <span class="text-xs font-medium font-bangla" style="color: var(--text-secondary);">${exam.bnDate}</span>
-                    ${badgeHTML}
-                    ${exam.isCustom ? `<span class="rounded-full px-2 py-0.5 text-[10px] font-medium bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-400/25">Custom</span>` : ''}
-                  </div>
-                  <h4 class="text-base sm:text-lg font-semibold font-bangla ${isDone ? 'line-through decoration-1' : ''}" style="color: var(--text-primary);">
-                    ${exam.subject}
-                  </h4>
-                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-xs" style="color: var(--text-muted);">
-                    <span class="font-bangla">${exam.medium}</span>
-                    <span>•</span>
-                    <span>${exam.marks}</span>
-                    <span>•</span>
-                    <span>${exam.duration}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 pl-8 sm:pl-0 shrink-0">
-                <div class="sm:text-right">
-                  <div class="text-xs font-medium tabular ${status.state === 'live' ? 'text-emerald-500 dark:text-emerald-300' : ''}" style="${status.state !== 'live' ? 'color: var(--text-secondary);' : ''}">
-                    ${countdownText}
-                  </div>
-                  <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">
-                    ${exam.enDate}
-                  </div>
-                </div>
-                ${exam.isCustom ? `
-                  <button
-                    type="button"
-                    data-delete-id="${exam.id}"
-                    aria-label="Delete ${exam.subject}"
-                    title="Remove custom exam"
-                    class="delete-exam-btn p-1.5 rounded-lg text-rose-500/80 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
-                    </svg>
-                  </button>
-                ` : ''}
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-
-      // Event Delegation for manual checkboxes
-      routineList.addEventListener('change', (e) => {
-        const target = e.target;
-        if (target && target.matches('.glass-check')) {
-          const examId = target.getAttribute('data-exam-id');
-          if (examId) {
-            if (target.checked) {
-              manualDoneMap[examId] = true;
-            } else {
-              delete manualDoneMap[examId];
-            }
-            saveManualDone();
-            tick();
-          }
-        }
+      // Filter & Render List
+      const filtered = sorted.filter((ev) => {
+        if (currentFilter === 'upcoming' && ev.isDone) return false;
+        if (currentFilter === 'completed' && !ev.isDone) return false;
+        if (currentCategory !== 'all' && (ev.category || 'Custom') !== currentCategory) return false;
+        return true;
       });
 
-      // Event Delegation for deleting custom exams
-      routineList.addEventListener('click', (e) => {
-        const delBtn = e.target.closest('.delete-exam-btn');
-        if (!delBtn) return;
-        const examId = delBtn.getAttribute('data-delete-id');
-        if (!examId) return;
-        customExams = customExams.filter((item) => item.id !== examId);
-        delete manualDoneMap[examId];
-        saveCustomExams();
-        saveManualDone();
+      if (filtered.length === 0) {
+        eventsList.innerHTML = `
+          <div class="glass-card rounded-2xl p-8 text-center">
+            <p class="text-sm font-medium" style="color: var(--text-secondary);">No events match this view.</p>
+          </div>`;
+        return;
+      }
+
+      eventsList.innerHTML = filtered.map((ev) => `
+        <article class="glass-card glass-card-interactive rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${ev.isDone ? 'opacity-65' : ''}">
+          <div class="flex items-start gap-3.5 min-w-0">
+            <input type="checkbox" class="glass-check mt-1" data-toggle-id="${ev.id}" ${ev.isDone ? 'checked' : ''} aria-label="Mark ${escapeHtml(ev.title)} done" />
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider border border-zinc-400/25" style="color: var(--text-secondary);">
+                  ${escapeHtml(ev.category || 'Custom')}
+                </span>
+                <span class="text-xs" style="color: var(--text-muted);">${formatDisplayDateTime(ev.date, ev.time)}</span>
+              </div>
+              <h4 class="text-base sm:text-lg font-semibold font-bangla truncate ${ev.isDone ? 'line-through decoration-1' : ''}" style="color: var(--text-primary);">
+                ${escapeHtml(ev.title)}
+              </h4>
+              ${(ev.duration || ev.details) ? `
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1 text-xs" style="color: var(--text-muted);">
+                  ${ev.duration ? `<span>${escapeHtml(ev.duration)}</span>` : ''}
+                  ${(ev.duration && ev.details) ? `<span>•</span>` : ''}
+                  ${ev.details ? `<span class="font-bangla">${escapeHtml(ev.details)}</span>` : ''}
+                </div>` : ''}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-3 pl-8 sm:pl-0 shrink-0">
+            <span class="text-xs font-medium tabular" style="color: var(--text-secondary);">
+              ${ev.isDone ? (ev.isPast ? 'Passed' : 'Completed') : `In ${formatMiniCountdown(ev.diffMs)}`}
+            </span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-edit-id="${ev.id}" title="Edit" class="p-1.5 rounded-lg hover:bg-zinc-500/15 transition-colors cursor-pointer" style="color: var(--text-secondary);">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125" />
+                </svg>
+              </button>
+              <button type="button" data-delete-id="${ev.id}" title="Delete" class="p-1.5 rounded-lg hover:bg-zinc-500/15 transition-colors cursor-pointer" style="color: var(--text-secondary);">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ============================================================
+    // 8. Event Handlers (CRUD, Menu, Modals, Filters)
+    // ============================================================
+    function openEventModal(ev = null) {
+      document.getElementById('modalTitle').textContent = ev ? 'Edit Event' : 'Add Event';
+      document.getElementById('editEventId').value = ev ? ev.id : '';
+      document.getElementById('inputTitle').value = ev ? ev.title : '';
+      document.getElementById('inputCategory').value = ev ? (ev.category || 'Exam') : 'Exam';
+      document.getElementById('inputDate').value = ev ? ev.date : '';
+      document.getElementById('inputTime').value = ev ? (ev.time || '00:00') : '00:00';
+      document.getElementById('inputDuration').value = ev ? (ev.duration || '') : '';
+      document.getElementById('inputDetails').value = ev ? (ev.details || '') : '';
+      eventModal.classList.remove('modal-hidden');
+      setTimeout(() => document.getElementById('inputTitle').focus(), 60);
+    }
+
+    document.getElementById('openAddModalBtn').addEventListener('click', () => openEventModal());
+    document.getElementById('closeEventModalBtn').addEventListener('click', () => eventModal.classList.add('modal-hidden'));
+    document.getElementById('cancelEventModalBtn').addEventListener('click', () => eventModal.classList.add('modal-hidden'));
+    eventModal.addEventListener('click', (e) => { if (e.target === eventModal) eventModal.classList.add('modal-hidden'); });
+
+    document.getElementById('openMenuBtn').addEventListener('click', () => menuDrawer.classList.remove('modal-hidden'));
+    document.getElementById('closeMenuBtn').addEventListener('click', () => menuDrawer.classList.add('modal-hidden'));
+    menuDrawer.addEventListener('click', (e) => { if (e.target === menuDrawer) menuDrawer.classList.add('modal-hidden'); });
+
+    document.getElementById('menuAddBtn').addEventListener('click', () => {
+      menuDrawer.classList.add('modal-hidden');
+      openEventModal();
+    });
+    document.getElementById('menuThemeBtn').addEventListener('click', toggleTheme);
+
+    document.getElementById('installAppBtn').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        showToast('In Chrome: click ⋮ menu → "Save and share" → "Install page as app"');
+      }
+      menuDrawer.classList.add('modal-hidden');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(events, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `timeline-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast('Backup exported');
+      menuDrawer.classList.add('modal-hidden');
+    });
+
+    // Save Event (Create or Update in RTDB + Optimistic Local Update)
+    eventForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editEventId').value;
+      const payload = {
+        title: document.getElementById('inputTitle').value.trim(),
+        category: document.getElementById('inputCategory').value,
+        date: document.getElementById('inputDate').value,
+        time: document.getElementById('inputTime').value || '00:00',
+        duration: document.getElementById('inputDuration').value.trim(),
+        details: document.getElementById('inputDetails').value.trim(),
+        updatedAt: Date.now()
+      };
+      if (!payload.title || !payload.date) return;
+
+      // Reset filters so the newly added/updated event is immediately visible
+      currentFilter = 'all';
+      currentCategory = 'all';
+      document.querySelectorAll('.filter-pill').forEach((b) => {
+        const active = b.getAttribute('data-filter') === 'all';
+        b.classList.toggle('filter-pill-active', active);
+        b.style.color = active ? '' : 'var(--text-secondary)';
+      });
+      document.querySelectorAll('.cat-pill').forEach((b) => {
+        const active = b.getAttribute('data-cat') === 'all';
+        b.classList.toggle('filter-pill-active', active);
+        b.style.color = active ? '' : 'var(--text-secondary)';
+      });
+
+      // Optimistic local update so you always see the event immediately
+      const tempId = id || `local_${Date.now()}`;
+      if (id) {
+        events = events.map((item) => item.id === id ? { ...item, ...payload } : item);
+      } else {
+        payload.completed = false;
+        payload.createdAt = Date.now();
+        events = [...events, { id: tempId, ...payload }];
+      }
+      events.sort((a, b) => new Date(`${a.date}T${a.time || '00:00'}:00`).getTime() - new Date(`${b.date}T${b.time || '00:00'}:00`).getTime());
+      tick();
+      eventModal.classList.add('modal-hidden');
+
+      if (!currentUser) {
+        showToast('Added locally (Firebase connecting...)');
+        return;
+      }
+
+      try {
+        if (id) {
+          await update(ref(db, `timeline/events/${id}`), payload);
+          showToast('Event updated & synced');
+        } else {
+          await set(push(eventsRef), payload);
+          showToast('Event added & synced');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Saved locally (check Firebase Rules to sync)');
+      }
+    });
+
+    // Delegation for Toggle / Edit / Delete
+    eventsList.addEventListener('change', async (e) => {
+      const id = e.target.getAttribute('data-toggle-id');
+      if (!id) return;
+      try {
+        await update(ref(db, `timeline/events/${id}`), { completed: e.target.checked });
+      } catch (err) {
+        showToast('Could not update status');
+      }
+    });
+
+    eventsList.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit-id]');
+      if (editBtn) {
+        const ev = events.find((item) => item.id === editBtn.getAttribute('data-edit-id'));
+        if (ev) openEventModal(ev);
+        return;
+      }
+      const delBtn = e.target.closest('[data-delete-id]');
+      if (delBtn) {
+        const id = delBtn.getAttribute('data-delete-id');
+        openConfirm('Delete event?', 'This will delete it in real time across all devices.', async () => {
+          try {
+            await remove(ref(db, `timeline/events/${id}`));
+            showToast('Event deleted');
+          } catch (err) {
+            showToast('Could not delete event');
+          }
+        });
+      }
+    });
+
+    // Status & Category Filters
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-pill').forEach((b) => {
+          b.classList.toggle('filter-pill-active', b === btn);
+          b.style.color = b === btn ? '' : 'var(--text-secondary)';
+        });
         tick();
       });
+    });
 
-      // Filter Pill Click Handlers
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          currentFilter = btn.getAttribute('data-filter') || 'all';
-          filterButtons.forEach((b) => {
-            if (b === btn) {
-              b.classList.add('filter-pill-active');
-              b.style.color = '';
-            } else {
-              b.classList.remove('filter-pill-active');
-              b.style.color = 'var(--text-secondary)';
-            }
-          });
-          tick();
+    document.querySelectorAll('.cat-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.getAttribute('data-cat');
+        document.querySelectorAll('.cat-pill').forEach((b) => {
+          b.classList.toggle('filter-pill-active', b === btn);
+          b.style.color = b === btn ? '' : 'var(--text-secondary)';
         });
+        tick();
       });
+    });
 
-      // ============================================================
-      // Real-Time Tick Loop
-      // ============================================================
-      function tick() {
-        const nowMs = Date.now();
-        const allExams = getAllExams();
-        updateHero(nowMs, allExams);
-        updateProgress(nowMs, allExams);
-        renderRoutineList(nowMs, allExams);
+    // Escape key closes open overlays
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        eventModal.classList.add('modal-hidden');
+        menuDrawer.classList.add('modal-hidden');
+        confirmModal.classList.add('modal-hidden');
       }
+    });
 
-      // Initialize
-      initTheme();
-      tick();
-      setInterval(tick, 1000);
-    })();
+    // Boot
+    initFirebase();
+    setInterval(tick, 1000);
   </script>
 </body>
 </html>
