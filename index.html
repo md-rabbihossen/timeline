@@ -430,7 +430,7 @@
 
   <!-- Compact Top-Right Hamburger Menu Popover -->
   <div id="menuDrawer" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-start justify-end p-4 pt-20 sm:p-6 sm:pt-20" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="modal-panel glass-card-hero w-64 rounded-3xl p-4 flex flex-col gap-3 border border-zinc-400/20 shadow-2xl">
+    <div class="modal-panel glass-card-hero w-72 rounded-3xl p-4 sm:p-5 flex flex-col gap-3 border border-zinc-400/20 shadow-2xl">
       <div class="flex items-center justify-between px-1">
         <span class="text-sm font-bold tracking-tight" style="color: var(--text-primary);">Menu</span>
         <button id="closeMenuBtn" type="button" aria-label="Close menu" class="glass-card glass-card-interactive p-1.5 rounded-xl cursor-pointer">
@@ -804,7 +804,7 @@
       } else {
         countdownGrid.classList.remove('hidden');
         heroEmptyState.classList.add('hidden');
-        heroBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-500 live-dot"></span><span>${escapeHtml(nextEv.category || 'Event')}</span>`;
+        heroBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100 live-dot"></span><span>${escapeHtml(nextEv.category || 'Event')}</span>`;
         heroDateText.textContent = formatDisplayDateTime(nextEv.date, nextEv.time);
         heroSubLabel.textContent = 'Upcoming';
         heroTitle.textContent = nextEv.title;

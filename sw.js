@@ -1,7 +1,6 @@
-const CACHE_NAME = 'timeline-pwa-v1';
+const CACHE_NAME = 'timeline-pwa-v2';
 const ASSETS_TO_CACHE = [
   './',
-  './bcs-exam-tracker.html',
   './manifest.json',
   './logo.svg'
 ];
